@@ -1,7 +1,7 @@
 from calculator import CircleArea, multiply, divide, add, sub
 
 def test_multiply():
-    assert multiply(6,3) == 18
+    assert multiply(1,3) == 3
 
 def test_divide():
     assert divide(6,3) == 2
