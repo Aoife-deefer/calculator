@@ -8,7 +8,7 @@ from calculator import add, subtract, multiply, divide
 
 
 def process_calculation(operation, a_text, b_text):
-    return main()
+  
     """Return (status, result, error_code) for one calculation.
     
     Inputs are strings. Trim whitespace and use the four imported lab functions.
