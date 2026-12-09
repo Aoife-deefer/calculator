@@ -15,3 +15,6 @@ def test_sub():
 
 def test_circleArea():
     assert CircleArea(-4) == "Error"
+
+def test_circleAreaSuccess():
+    assert CircleArea(4) == 50.24
