@@ -13,10 +13,9 @@ Complete and commit this file with your other documentation before the final
 release checks. Record the final release hash, CI run and fresh-checkout outcome
 in the separately submitted `SUBMISSION.txt`, outside the repository, and
 submit the final CI run as a separate PDF or screenshot.
-
 ## 1. Starting point and Git review
 
-- Starting commit: [hash before coursework changes]
+- Starting commit: 1386b9b1f75b3d0614c1de9d739a07a9d6fc8fdf
 - Reused lab files, tests and examples: [identify and acknowledge]
 - Feature branch and PR: [name, URL and saved PR file in evidence/]
 - Self-review: [what you checked in the diff and the outcome]
