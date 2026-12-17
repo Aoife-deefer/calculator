@@ -1,4 +1,4 @@
 #!/bin/bash
 set -e
-cd /home/wheston/h-drive/calculator
+cd "$(git rev-parse --show-top-level)"
 python3 -m pytest -v
