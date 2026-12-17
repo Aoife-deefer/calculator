@@ -37,7 +37,7 @@ opened
 cw-batch-extension
 Status Failure
 Total duration 10s
-- Cause and implementation fix: [explain what changed and why]
+- Cause and implementation fix: hadnt created the check decimal point section or the check operation section - fixed push - 2f104933bdecaf0eb2d9630061be28f26f7a1445
 
 ## 3. Repeatable checks and local hook
 
