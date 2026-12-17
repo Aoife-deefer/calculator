@@ -60,10 +60,14 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: https://github.com/Aoife-deefer/calculator/actions/runs/50176535166
+- Test gate, image build and smoke-test outcomes: Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+Processed 4 records: 4 succeeded, 0 failed.
+- Smoke fixture and expected-output check: Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+Processed 4 records: 4 succeeded, 0 failed.
+test passed
+
+- Failure handling: there is a diffrence between actual and expected docker meaning somthing has gone wrong with the docker building so ci stops
 
 ## 6. Reproduction notes
 
