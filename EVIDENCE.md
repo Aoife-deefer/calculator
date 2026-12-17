@@ -36,16 +36,16 @@ missing feature is acceptable; retain the test in the final suite.
 opened
 cw-batch-extension
 Status Failure
-Total duration 10s
-- Cause and implementation fix: hadnt created the check decimal point section or the check operation section - fixed push - 2f104933bdecaf0eb2d9630061be28f26f7a1445
+Total duration 10s- Cause and implementation fix: hadnt created the check decimal point section or the check operation section - fixed push - 2f104933bdecaf0eb2d9630061be28f26f7a1445
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: script/check.sh
+- Prerequisites and hook installation:checks before exicution to see if pytest is correctly ran, in hook-precommit
+- Blocked commit attempt:b93e4ec fix of intentional bug 952b3d8 pre commit failure and recovary change the test calculater function to assert an invalid number error to an invalid operator check
+- Permitted commit after the fix: b7ffcaa (HEAD -> cw-batch-extension) after fixed commit
+bc54b49
+- Hook limitations and independent CI checks: other developers may not have the hook installed, they also could fail locally but pass in a diffrent location, so even if someone by pases the hook github actions should still run the check.sh
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
