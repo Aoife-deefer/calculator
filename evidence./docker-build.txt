@@ -1,0 +1,22 @@
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+STEP 1/7: FROM docker.io/library/python:3.11-slim
+STEP 2/7: WORKDIR /app
+--> Using cache e71017fdec3edb3a723af138c51c090ed82c577b8d0d97064318ff10f58a1c14
+--> e71017fdec3e
+STEP 3/7: COPY calculator.py .
+--> Using cache 7c306980eed4865ffa96ea2402fa96f6ec9af4cf6bea9b1a649bc8d99c230dc1
+--> 7c306980eed4
+STEP 4/7: COPY batch_calculator.py .
+--> Using cache 17dad079e27acdd3c6b156ae1c94d3fccda5870f3b481839418a8d1fec5a2684
+--> 17dad079e27a
+STEP 5/7: COPY batch_runner.py .
+--> Using cache 08abd8193c632db85bbcae8747125d65437123bab49e17ec8e470e63245f5acc
+--> 08abd8193c63
+STEP 6/7: COPY data/ data/
+--> Using cache 194162a0fec46e6f2820eb6205cf924a7ebfa2f65c2bc6a9340017fbb6331e87
+--> 194162a0fec4
+STEP 7/7: CMD ["python","batch_runner.py","data/normal.csv","results.csv"]
+COMMIT calculator:1.2.0
+--> 9f53267531f2
+Successfully tagged localhost/calculator:1.2.0
+9f53267531f2047e9bb30fdc56a4a7d738890f87a32b195fc2ce29c1b21a64eb
