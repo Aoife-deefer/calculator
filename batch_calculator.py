@@ -16,6 +16,8 @@ def process_calculation(operation, a_text, b_text):
     strip_a = a_text.strip()
     strip_b = b_text.strip()
 
+    if operation not in ("add","subtract","multiply","divide"):
+        return("ERROR","","UNKNOWN_OPERATION")
 
     try:
         num_1 = float(strip_a)
@@ -29,6 +31,19 @@ def process_calculation(operation, a_text, b_text):
 
     if operation == "divide" and num_2 == 0:
         return ("ERROR","","DIVISION_BY_ZERO")
+
+    if "." in a_text:
+        len_A = len(a_text.split(".")[1])
+
+        if len_A > 3:
+            return ("ERROR","","INVALID_NUMBER")
+
+    if "." in b_text:
+        len_B = len(b_text.split(".")[1])
+
+        if len_B > 3:
+            return ("ERROR","","INVALID_NUMBER")
+    
     
     if strip_oper == "subtract":
         result = subtract(num_1, num_2)

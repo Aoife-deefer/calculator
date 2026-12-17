@@ -30,12 +30,13 @@ missing feature is acceptable; retain the test in the final suite.
  unknown operation was supposed to produce corrisponding error code when testing unknown operation and unknown operation priority, it produces an ok result
 - Before/fix commits: 24c23822af7ac22f0c4084cdca73ff137da5604f
 - Failing/passing local runs: python3 -m pytest -vv > evidence./local-before.txt 2>&1
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evi>
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
-
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
+- Failing/passing CI runs: 736a5ea3b21241f42b009a5139a58c19dc99cbac,https://github.com/Aoife-deefer/calculator/pull/21/changes/736a5ea3b21241f42b009a5139a58c19dc99cbac 
+- CI diagnosis: logging of errors and evidence, Triggered via pull request 12 minutes ago
+@Aoife-deeferAoife-deefer
+opened
+cw-batch-extension
+Status Failure
+Total duration 10s
 - Cause and implementation fix: [explain what changed and why]
 
 ## 3. Repeatable checks and local hook
