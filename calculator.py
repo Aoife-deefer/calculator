@@ -5,7 +5,7 @@
 def add (a, b):
 	return a + b
 
-def sub (a, b):
+def subtract (a, b):
 	return a - b
 
 def multiply (a, b):
@@ -21,7 +21,7 @@ def main():
 		op = input("operator (+,-,*,/)")
 		b = float(input("second number: "))
 		if op == "-":
-			print("result: ",sub(a, b))
+			print("result: ",subtract(a, b))
 		elif op == "+":
 			print("result: ",add(a, b))
 		elif op == "*":
