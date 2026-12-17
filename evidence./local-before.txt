@@ -1,0 +1,121 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/wheston/h-drive/calculator
+collecting ... collected 15 items
+
+test_calculator.py::test_multiply PASSED                                 [  6%]
+test_calculator.py::test_divide PASSED                                   [ 13%]
+test_calculator.py::test_add PASSED                                      [ 20%]
+test_calculator.py::test_subtract PASSED                                 [ 26%]
+test_calculator.py::test_negative PASSED                                 [ 33%]
+test_calculator.py::test_decimal PASSED                                  [ 40%]
+test_calculator.py::test_whitspace PASSED                                [ 46%]
+test_calculator.py::test_unknown_operation FAILED                        [ 53%]
+test_calculator.py::test_invalid_number PASSED                           [ 60%]
+test_calculator.py::test_zero_division PASSED                            [ 66%]
+test_calculator.py::test_unknown_error_priority FAILED                   [ 73%]
+test_calculator.py::test_invalid_error_priority PASSED                   [ 80%]
+test_calculator.py::test_three_decimal FAILED                            [ 86%]
+test_calculator.py::test_circleArea PASSED                               [ 93%]
+test_calculator.py::test_circleAreaSuccess PASSED                        [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_unknown_operation ____________________________
+
+    def test_unknown_operation():
+>       assert process_calculation("square","5","3") == ("ERROR", "", "UNKNOWN_OPERATION")
+E       AssertionError: assert ('OK', 0.0, '') == ('ERROR', '', 'UNKNOWN_OPERATION')
+E         
+E         At index 0 diff: 'OK' != 'ERROR'
+E         
+E         Full diff:
+E           (
+E         -     'ERROR',
+E         ?      --- ^
+E         +     'OK',
+E         ?       ^
+E         +     0.0,
+E               '',
+E         -     'UNKNOWN_OPERATION',
+E           )
+
+test_calculator.py:28: AssertionError
+_________________________ test_unknown_error_priority __________________________
+
+    def test_unknown_error_priority():
+>       assert process_calculation("square","1","a")== ("ERROR", "", "UNKNOWN_OPERATION")
+E       AssertionError: assert ('ERROR', '', 'INVALID_NUMBER') == ('ERROR', '', 'UNKNOWN_OPERATION')
+E         
+E         At index 2 diff: 'INVALID_NUMBER' != 'UNKNOWN_OPERATION'
+E         
+E         Full diff:
+E           (
+E               'ERROR',
+E               '',
+E         -     'UNKNOWN_OPERATION',
+E         +     'INVALID_NUMBER',
+E           )
+
+test_calculator.py:37: AssertionError
+______________________________ test_three_decimal ______________________________
+
+    def test_three_decimal():
+>       assert process_calculation("add","5.2345","4")== ("ERROR", "", "INVALID_NUMBER")
+E       AssertionError: assert ('OK', 9.2345, '') == ('ERROR', '', 'INVALID_NUMBER')
+E         
+E         At index 0 diff: 'OK' != 'ERROR'
+E         
+E         Full diff:
+E           (
+E         -     'ERROR',
+E         ?      --- ^
+E         +     'OK',
+E         ?       ^
+E         +     9.2345,
+E               '',
+E         -     'INVALID_NUMBER',
+E           )
+
+test_calculator.py:43: AssertionError
+=========================== short test summary info ============================
+FAILED test_calculator.py::test_unknown_operation - AssertionError: assert ('OK', 0.0, '') == ('ERROR', '', 'UNKNOWN_OPERATION')
+  
+  At index 0 diff: 'OK' != 'ERROR'
+  
+  Full diff:
+    (
+  -     'ERROR',
+  ?      --- ^
+  +     'OK',
+  ?       ^
+  +     0.0,
+        '',
+  -     'UNKNOWN_OPERATION',
+    )
+FAILED test_calculator.py::test_unknown_error_priority - AssertionError: assert ('ERROR', '', 'INVALID_NUMBER') == ('ERROR', '', 'UNKNOWN_OPERATION')
+  
+  At index 2 diff: 'INVALID_NUMBER' != 'UNKNOWN_OPERATION'
+  
+  Full diff:
+    (
+        'ERROR',
+        '',
+  -     'UNKNOWN_OPERATION',
+  +     'INVALID_NUMBER',
+    )
+FAILED test_calculator.py::test_three_decimal - AssertionError: assert ('OK', 9.2345, '') == ('ERROR', '', 'INVALID_NUMBER')
+  
+  At index 0 diff: 'OK' != 'ERROR'
+  
+  Full diff:
+    (
+  -     'ERROR',
+  ?      --- ^
+  +     'OK',
+  ?       ^
+  +     9.2345,
+        '',
+  -     'INVALID_NUMBER',
+    )
+========================= 3 failed, 12 passed in 0.11s =========================
