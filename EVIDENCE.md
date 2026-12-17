@@ -25,10 +25,15 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
+- Requirement and retained test: test_caluclate add,multiply,divide,subtract calculations
+- Expected result and actual failure:
+ unknown operation was supposed to produce corrisponding error code when testing unknown operation and unknown operation priority, it produces an ok result
+- Before/fix commits: 24c23822af7ac22f0c4084cdca73ff137da5604f
+- Failing/passing local runs: python3 -m pytest -vv > evidence./local-before.txt 2>&1
+- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evi>
+- CI diagnosis: [event, runner, job, failed step and useful log message]
+- Cause and implementation fix: [explain what changed and why]
+
 - Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
 - CI diagnosis: [event, runner, job, failed step and useful log message]
 - Cause and implementation fix: [explain what changed and why]
