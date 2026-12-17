@@ -1,0 +1,4 @@
+Record 2: DIVISION_BY_ZERO
+Record 5: INVALID_NUMBER
+Record 8: INVALID_NUMBER
+Processed 8 records: 5 succeeded, 3 failed.
