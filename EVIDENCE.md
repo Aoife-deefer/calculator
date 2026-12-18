@@ -17,8 +17,8 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Starting commit: 1386b9b1f75b3d0614c1de9d739a07a9d6fc8fdf
 - Reused lab files, tests and examples: calculator.py, coursework provided files, test_calculator.py
-- Feature branch and PR: 
-- Self-review: cw-batch-extension
+- Feature branch and PR: cw-batch-extension, https://github.com/Aoife-deefer/calculator/actions/runs/48382521214 
+- Self-review: enusred the orignal calculater functions wer maintaind and test passed
 
 ## 2. Test failure, diagnosis and fix
 
@@ -36,13 +36,14 @@ missing feature is acceptable; retain the test in the final suite.
 opened
 cw-batch-extension
 Status Failure
-Total duration 10s- Cause and implementation fix: hadnt created the check decimal point section or the check operation section - fixed push - 2f104933bdecaf0eb2d9630061be28f26f7a1445
+Total duration 10s-
+ Cause and implementation fix: hadnt created the check decimal point section or the check operation section - fixed push - 2f104933bdecaf0eb2d9630061be28f26f7a1445
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: script/check.sh
+- Common check script: scripts/check.sh
 - Prerequisites and hook installation:checks before exicution to see if pytest is correctly ran, in hook-precommit
-- Blocked commit attempt:b93e4ec fix of intentional bug 952b3d8 pre commit failure and recovary change the test calculater function to assert an invalid number error to an invalid operator check
+- Blocked commit attempt: evidence./hook-before.txt b93e4ec fix of intentional bug 952b3d8 pre commit failure and recovary change the test calculater function to assert an invalid number error to an invalid operator check
 - Permitted commit after the fix: b7ffcaa (HEAD -> cw-batch-extension) after fixed commit
 bc54b49
 - Hook limitations and independent CI checks: other developers may not have the hook installed, they also could fail locally but pass in a diffrent location, so even if someone by pases the hook github actions should still run the check.sh
@@ -52,17 +53,19 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Native normal/mixed runs: python3 batch_runner.py data/normal.csv results.csv
+python3 batch_runner.py data/mixed.csv mixed-results.csv
+- Container build/run commands and image tag: docker build -t calculator:1.2.0 . docker run --rm -v "$PWD/evidence.:/output" calculator:1.2.0 python3 batch_runner.py data/normal.csv /output/docker-normal.csv docker run --rm -v "$PWD/evidence.:/output" calculator:1.2.0 python3 batch_runner.py data/mixed.csv /output/docker-mixed.csv
+- Input/output transfer: copies python files and input data into the image. volume mount allowing the container to write the csv results into the directory on the host computer, the preserves results
+- Mixed-run interpretation:cat evidence./docker-mixed-run.txt
+cat evidence./docker-mixed.csv
+- Python version and Docker environment: python:3.11-slim
 
 ## 5. Container checks in CI during development
 
 - Checked-out source commit and CI run: https://github.com/Aoife-deefer/calculator/actions/runs/50176535166
 - Test gate, image build and smoke-test outcomes: Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
-Processed 4 records: 4 succeeded, 0 failed.
+Processed 4 records: 4 succeeded, 0 failed. 
 - Smoke fixture and expected-output check: Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
 Processed 4 records: 4 succeeded, 0 failed.
 test passed
@@ -71,9 +74,14 @@ test passed
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: 813f4f1cff206da9448ab41c53441e9878c6a218
+
+- Documented setup and commands tried:./scripts/check.sh
+python3 batch_runner.py data/normal.csv results.csv
+python3 batch_runner.py data/mixed.csv mixed-results.csv
+docker build -t calculator:ci .
+./scripts/smoke-test.sh 
+- Outcome and any limitations: most prominate issue was spelling mistakes and syntax errors in code. as well as difficulty understanding the task
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
